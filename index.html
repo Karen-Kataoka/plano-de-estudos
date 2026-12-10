@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plano de Estudos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== TELA DE ACESSO ===================== -->
+  <section id="tela-login" class="tela-login">
+    <div class="login-fundo" aria-hidden="true">
+      <span class="flutua f1">📚</span><span class="flutua f2">✏️</span><span class="flutua f3">🎓</span>
+      <span class="flutua f4">📐</span><span class="flutua f5">🧠</span><span class="flutua f6">📖</span>
+      <span class="flutua f7">💡</span><span class="flutua f8">🖊️</span>
+    </div>
+
+    <div class="login-cartao">
+      <div class="login-marca">
+        <div class="login-logo">📘</div>
+        <h1>Plano de Estudos</h1>
+        <p>Organize, acompanhe e conquiste seus objetivos.</p>
+      </div>
+
+      <form id="form-login" class="form-acesso" autocomplete="on">
+        <label>Usuário
+          <input type="text" id="login-usuario" autocomplete="username" required>
+        </label>
+        <label>Senha
+          <input type="password" id="login-senha" autocomplete="current-password" required>
+        </label>
+        <p class="erro" id="login-erro"></p>
+        <button type="submit" class="btn btn-primario btn-bloco">Entrar</button>
+        <p class="troca">Ainda não tem conta? <a href="#" id="link-cadastro">Cadastrar novo usuário</a></p>
+      </form>
+
+      <form id="form-cadastro" class="form-acesso oculto" autocomplete="off">
+        <label>Nome
+          <input type="text" id="cad-nome" required>
+        </label>
+        <label>Usuário
+          <input type="text" id="cad-usuario" autocomplete="username" required pattern="[A-Za-z0-9._\-]{3,30}" title="3 a 30 caracteres: letras, números, ponto, hífen ou sublinhado">
+        </label>
+        <label>Senha
+          <input type="password" id="cad-senha" autocomplete="new-password" required minlength="6">
+        </label>
+        <label>Confirmar senha
+          <input type="password" id="cad-senha2" autocomplete="new-password" required minlength="6">
+        </label>
+        <p class="erro" id="cad-erro"></p>
+        <button type="submit" class="btn btn-primario btn-bloco">Cadastrar</button>
+        <p class="troca">Já tem conta? <a href="#" id="link-login">Entrar</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== APLICAÇÃO ===================== -->
+  <section id="tela-app" class="tela-app oculto">
+    <header class="topo">
+      <div class="topo-marca">📘 <span>Plano de Estudos</span></div>
+      <nav class="abas" id="abas">
+        <button class="aba ativa" data-aba="plano">🗓️ Plano</button>
+        <button class="aba" data-aba="caderno">📓 Caderno</button>
+        <button class="aba" data-aba="simulado">📝 Simulado</button>
+        <button class="aba" data-aba="config">⚙️ Configurações</button>
+      </nav>
+      <div class="topo-usuario">
+        <span id="ola-usuario"></span>
+        <button class="btn btn-fantasma" id="btn-sair">Sair</button>
+      </div>
+    </header>
+
+    <main class="conteudo">
+
+      <!-- ---------- PLANO ---------- -->
+      <section class="painel ativo" id="painel-plano">
+        <div class="resumo">
+          <div class="resumo-titulo">
+            <h2 id="plano-titulo">Meu plano</h2>
+            <button class="btn-icone" id="btn-renomear-plano" title="Renomear plano">✏️</button>
+          </div>
+          <div class="progresso-geral">
+            <div class="progresso-anel" id="anel-progresso" style="--p:0">
+              <span id="pct-progresso">0%</span>
+            </div>
+            <div class="progresso-info">
+              <div class="barra"><div class="barra-preench" id="barra-progresso"></div></div>
+              <div class="contadores" id="contadores"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="materias-progresso" id="materias-progresso"></div>
+
+        <div class="subabas" id="subabas-plano">
+          <button class="subaba ativa" data-vista="etapas">📋 Etapas</button>
+          <button class="subaba" data-vista="agenda">📅 Agenda semanal</button>
+          <button class="subaba" data-vista="horario">⏰ Horário e premissas</button>
+        </div>
+
+        <div id="vista-etapas">
+        <div class="barra-acoes">
+          <button class="btn btn-primario" id="btn-nova-etapa">➕ Nova etapa</button>
+          <label class="btn btn-secundario">📥 Importar Excel
+            <input type="file" id="input-excel" accept=".xlsx,.xls,.csv" hidden>
+          </label>
+          <button class="btn btn-secundario" id="btn-roteiro-padrao">↺ Carregar roteiro padrão</button>
+          <div class="filtro">
+            <select id="filtro-status">
+              <option value="">Todos os status</option>
+              <option value="pendente">Pendente</option>
+              <option value="andamento">Em andamento</option>
+              <option value="concluido">Concluído</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+            <input type="search" id="busca-etapa" placeholder="Buscar etapa…">
+          </div>
+        </div>
+
+        <div id="lista-etapas" class="lista-etapas"></div>
+        </div>
+
+        <div id="vista-agenda" class="oculto">
+          <div class="agenda-nav">
+            <button class="btn btn-secundario" id="agenda-ant">◀ Semana anterior</button>
+            <strong id="agenda-titulo"></strong>
+            <button class="btn btn-secundario" id="agenda-hoje">Hoje</button>
+            <button class="btn btn-secundario" id="agenda-prox">Próxima semana ▶</button>
+          </div>
+          <div class="agenda" id="agenda"></div>
+        </div>
+
+        <div id="vista-horario" class="oculto">
+          <div class="cartao">
+            <h3>⏰ Horário padrão</h3>
+            <table class="tabela" id="tabela-horario"></table>
+          </div>
+          <div class="cartao">
+            <h3>📌 Premissas do planejamento</h3>
+            <ul id="lista-premissas"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- CADERNO ---------- -->
+      <section class="painel" id="painel-caderno">
+        <div class="caderno">
+          <aside class="caderno-lista">
+            <button class="btn btn-primario btn-bloco" id="btn-nova-pagina">➕ Nova página</button>
+            <input type="search" id="busca-caderno" placeholder="Buscar no caderno…">
+            <ul id="lista-paginas"></ul>
+          </aside>
+          <div class="caderno-folha" id="caderno-folha">
+            <div class="caderno-vazio" id="caderno-vazio">
+              <p>📓 Seu caderno virtual está vazio.</p>
+              <p>Crie uma página para começar a escrever.</p>
+            </div>
+            <div class="caderno-editor oculto" id="caderno-editor">
+              <div class="caderno-cabecalho">
+                <input type="text" id="pagina-titulo" placeholder="Título da página">
+                <select id="pagina-etapa" title="Vincular a uma etapa"></select>
+                <span class="salvo" id="pagina-salvo"></span>
+              </div>
+              <div class="ferramentas" id="ferramentas">
+                <button data-cmd="bold" title="Negrito"><b>N</b></button>
+                <button data-cmd="italic" title="Itálico"><i>I</i></button>
+                <button data-cmd="underline" title="Sublinhado"><u>S</u></button>
+                <button data-cmd="formatBlock" data-val="H2" title="Título">T</button>
+                <button data-cmd="insertUnorderedList" title="Lista">• Lista</button>
+                <button data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+                <button data-cmd="hiliteColor" data-val="#fff59d" title="Marca-texto">🖍️</button>
+                <button data-cmd="removeFormat" title="Limpar formatação">⌫</button>
+                <span class="sep"></span>
+                <button id="btn-exportar-pagina" title="Baixar página">⬇️ Baixar</button>
+                <button id="btn-excluir-pagina" class="perigo" title="Excluir página">🗑️</button>
+              </div>
+              <div class="folha-pautada" id="pagina-conteudo" contenteditable="true" spellcheck="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- SIMULADO ---------- -->
+      <section class="painel" id="painel-simulado">
+        <div class="simulado-config" id="simulado-config">
+          <h2>📝 Gerar simulado a partir do seu material</h2>
+          <p class="sub">Anexe apostilas em PDF, documentos Word ou fotos das páginas. O agente cria questões de múltipla escolha (A a E) no padrão escolar.</p>
+
+          <label class="zona-arquivo" id="zona-arquivo">
+            <input type="file" id="input-material" accept=".pdf,.docx,image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+            <span class="zona-icone">📎</span>
+            <span>Clique ou arraste arquivos aqui<br><small>PDF, Word (.docx) ou imagens</small></span>
+          </label>
+          <ul class="arquivos" id="lista-arquivos"></ul>
+
+          <div class="grade-campos">
+            <label>Nível
+              <select id="sim-nivel">
+                <option>Ensino Fundamental</option>
+                <option selected>Ensino Médio</option>
+                <option>ENEM / Vestibular</option>
+                <option>Concurso público</option>
+                <option>Ensino Superior</option>
+              </select>
+            </label>
+            <label>Número de questões
+              <select id="sim-qtd">
+                <option>5</option><option selected>10</option><option>15</option><option>20</option>
+              </select>
+            </label>
+            <label>Dificuldade
+              <select id="sim-dific">
+                <option>Fácil</option><option selected>Média</option><option>Difícil</option><option>Mista</option>
+              </select>
+            </label>
+            <label>Etapa do plano (opcional)
+              <select id="sim-etapa"></select>
+            </label>
+          </div>
+          <label>Foco ou observações (opcional)
+            <input type="text" id="sim-foco" placeholder="Ex.: priorizar capítulo 3, fórmulas de cinemática…">
+          </label>
+          <button class="btn btn-primario" id="btn-gerar-simulado">✨ Gerar simulado</button>
+          <p class="erro" id="sim-erro"></p>
+
+          <div class="historico">
+            <h3>Histórico de simulados</h3>
+            <div id="historico-simulados"></div>
+          </div>
+        </div>
+
+        <div class="simulado-execucao oculto" id="simulado-execucao">
+          <div class="sim-topo">
+            <h2 id="sim-titulo">Simulado</h2>
+            <span id="sim-contador"></span>
+          </div>
+          <div class="barra"><div class="barra-preench" id="sim-barra"></div></div>
+          <div class="questao" id="questao"></div>
+          <div class="sim-nav">
+            <button class="btn btn-fantasma" id="btn-sim-abandonar">Abandonar</button>
+            <button class="btn btn-primario" id="btn-sim-proxima" disabled>Próxima ➜</button>
+          </div>
+        </div>
+
+        <div class="simulado-resultado oculto" id="simulado-resultado"></div>
+      </section>
+
+      <!-- ---------- CONFIGURAÇÕES ---------- -->
+      <section class="painel" id="painel-config">
+        <div class="config">
+          <h2>⚙️ Configurações</h2>
+
+          <div class="cartao">
+            <h3>🤖 Agente de IA (Claude)</h3>
+            <p class="sub">O chatbot e os simulados usam a API da Anthropic. Crie uma chave em <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> e cole abaixo. A chave fica salva apenas neste navegador, na sua conta local.</p>
+            <label>Chave da API
+              <input type="password" id="cfg-chave" placeholder="sk-ant-…" autocomplete="off">
+            </label>
+            <label>Modelo
+              <select id="cfg-modelo">
+                <option value="claude-opus-5-5">Claude Opus 5.5 (mais capaz)</option>
+                <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (equilíbrio)</option>
+                <option value="claude-haiku-5-5">Claude Haiku 5.5 (mais rápido e barato)</option>
+              </select>
+            </label>
+            <button class="btn btn-primario" id="btn-salvar-cfg">Salvar</button>
+            <span class="salvo" id="cfg-salvo"></span>
+            <p class="aviso">⚠️ Use este recurso apenas no seu computador. Qualquer pessoa com acesso a este navegador e à sua conta pode usar a chave.</p>
+          </div>
+
+          <div class="cartao">
+            <h3>💾 Backup dos dados</h3>
+            <p class="sub">Os dados ficam no navegador. Exporte um backup para levar a outro computador.</p>
+            <button class="btn btn-secundario" id="btn-exportar">⬇️ Exportar backup</button>
+            <label class="btn btn-secundario">⬆️ Importar backup
+              <input type="file" id="input-backup" accept=".json" hidden>
+            </label>
+          </div>
+
+          <div class="cartao">
+            <h3>🔑 Alterar senha</h3>
+            <label>Senha atual <input type="password" id="cfg-senha-atual" autocomplete="current-password"></label>
+            <label>Nova senha <input type="password" id="cfg-senha-nova" autocomplete="new-password" minlength="6"></label>
+            <button class="btn btn-secundario" id="btn-alterar-senha">Alterar senha</button>
+            <span class="salvo" id="senha-msg"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ---------- CHATBOT ---------- -->
+    <button class="chat-botao" id="chat-botao" title="Tirar dúvidas com o tutor">💬</button>
+    <div class="chat oculto" id="chat">
+      <div class="chat-topo">
+        <div><strong>🤖 Tutor de Estudos</strong><small>Tire suas dúvidas</small></div>
+        <div>
+          <button class="btn-icone" id="chat-limpar" title="Nova conversa">🧹</button>
+          <button class="btn-icone" id="chat-fechar" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="chat-msgs" id="chat-msgs"></div>
+      <div class="chat-sugestoes" id="chat-sugestoes">
+        <button>Explique a etapa em andamento</button>
+        <button>Como organizar minha semana de estudos?</button>
+        <button>Me faça 3 perguntas para revisar</button>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <textarea id="chat-texto" rows="1" placeholder="Digite sua dúvida…"></textarea>
+        <button type="submit" class="btn btn-primario" id="chat-enviar">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ---------- MODAL DE ETAPA ---------- -->
+  <div class="modal-fundo oculto" id="modal-etapa">
+    <form class="modal" id="form-etapa">
+      <h3 id="modal-etapa-titulo">Nova etapa</h3>
+      <label>Matéria / Curso <input type="text" id="et-materia" list="lista-materias" required placeholder="Ex.: Python"></label>
+      <datalist id="lista-materias"></datalist>
+      <label>Título da etapa <input type="text" id="et-titulo" required placeholder="Ex.: Módulo 1"></label>
+      <label>Descrição / conteúdo <textarea id="et-desc" rows="3"></textarea></label>
+      <div class="grade-campos">
+        <label>Início <input type="date" id="et-inicio"></label>
+        <label>Término previsto <input type="date" id="et-fim"></label>
+        <label>Carga horária (h) <input type="number" id="et-horas" min="0" step="0.5"></label>
+        <label>Status
+          <select id="et-status">
+            <option value="pendente">Pendente</option>
+            <option value="andamento">Em andamento</option>
+            <option value="concluido">Concluído</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </label>
+        <label>Exercício
+          <select id="et-exercicio">
+            <option value="">Sem exercício</option>
+            <option value="pendente">Pendente</option>
+            <option value="feito">Feito</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-fantasma" id="et-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ---------- DIÁLOGO GENÉRICO ---------- -->
+  <div class="modal-fundo oculto" id="dialogo">
+    <div class="modal">
+      <h3 id="dialogo-titulo"></h3>
+      <div id="dialogo-corpo"></div>
+      <div class="modal-acoes" id="dialogo-acoes"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/roteiro.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/plano.js"></script>
+  <script src="js/caderno.js"></script>
+  <script src="js/ia.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/simulado.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

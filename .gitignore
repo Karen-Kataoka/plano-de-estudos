@@ -1,0 +1,6 @@
+# Planilha original fica só no computador (o roteiro está em js/roteiro.js)
+*.xlsx
+*.xls
+~$*
+.DS_Store
+Thumbs.db
