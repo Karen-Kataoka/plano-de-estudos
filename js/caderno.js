@@ -80,13 +80,25 @@ const Caderno = {
     Sessao.salvar(); this.render();
   },
 
-  exportar() {
+  // formato: 'word' ou 'pdf'; tudo: true exporta o caderno inteiro
+  async exportar(formato, tudo = false) {
     this.salvarAgora();
-    const p = this.buscar(this.atualId); if (!p) return;
-    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escapar(p.titulo)}</title>
-      <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2em auto;line-height:1.6;padding:0 1em}</style></head>
-      <body><h1>${escapar(p.titulo)}</h1>${p.conteudo}</body></html>`;
-    baixar((p.titulo || 'pagina').replace(/[\\/:*?"<>|]/g, '_') + '.html', html, 'text/html');
+    let paginas, nome;
+    if (tudo) {
+      paginas = [...this.paginas].sort((a, b) => a.criado - b.criado);
+      if (!paginas.length) { toast('📓 O caderno ainda não tem páginas.'); return; }
+      nome = `Caderno - ${Sessao.nome} - ${fmtData(hojeISO()).replace(/\//g, '-')}`;
+    } else {
+      const p = this.buscar(this.atualId); if (!p) return;
+      paginas = [p]; nome = p.titulo || 'Página';
+    }
+    try {
+      if (formato === 'word') { toast('⏳ Gerando arquivo Word…'); await Exportar.word(paginas, nome); toast('📄 Arquivo Word baixado.'); }
+      else Exportar.pdf(paginas, nome);
+    } catch (err) {
+      console.error(err);
+      toast('❌ Não foi possível exportar: ' + escapar(err.message), 5000);
+    }
   },
 
   iniciar() {
@@ -111,7 +123,10 @@ const Caderno = {
       this.agendarSalvar();
     });
     $('#btn-excluir-pagina').onclick = () => this.excluir();
-    $('#btn-exportar-pagina').onclick = () => this.exportar();
+    $('#btn-pagina-word').onclick = () => this.exportar('word');
+    $('#btn-pagina-pdf').onclick = () => this.exportar('pdf');
+    $('#btn-caderno-word').onclick = () => this.exportar('word', true);
+    $('#btn-caderno-pdf').onclick = () => this.exportar('pdf', true);
     window.addEventListener('beforeunload', () => this.salvarAgora());
   },
 };

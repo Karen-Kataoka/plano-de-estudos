@@ -151,6 +151,11 @@
           <aside class="caderno-lista">
             <button class="btn btn-primario btn-bloco" id="btn-nova-pagina">➕ Nova página</button>
             <input type="search" id="busca-caderno" placeholder="Buscar no caderno…">
+            <div class="exportar-tudo">
+              <small>Caderno inteiro:</small>
+              <button id="btn-caderno-word" title="Baixar todas as páginas em Word (.docx)">📄 Word</button>
+              <button id="btn-caderno-pdf" title="Salvar todas as páginas em PDF">🧾 PDF</button>
+            </div>
             <ul id="lista-paginas"></ul>
           </aside>
           <div class="caderno-folha" id="caderno-folha">
@@ -174,7 +179,8 @@
                 <button data-cmd="hiliteColor" data-val="#fff59d" title="Marca-texto">🖍️</button>
                 <button data-cmd="removeFormat" title="Limpar formatação">⌫</button>
                 <span class="sep"></span>
-                <button id="btn-exportar-pagina" title="Baixar página">⬇️ Baixar</button>
+                <button id="btn-pagina-word" title="Baixar esta página em Word (.docx)">📄 Word</button>
+                <button id="btn-pagina-pdf" title="Salvar esta página em PDF">🧾 PDF</button>
                 <button id="btn-excluir-pagina" class="perigo" title="Excluir página">🗑️</button>
               </div>
               <div class="folha-pautada" id="pagina-conteudo" contenteditable="true" spellcheck="true"></div>
@@ -364,6 +370,7 @@
   <script src="js/util.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/plano.js"></script>
+  <script src="js/exportar.js"></script>
   <script src="js/caderno.js"></script>
   <script src="js/ia.js"></script>
   <script src="js/chat.js"></script>

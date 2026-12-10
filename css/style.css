@@ -400,3 +400,9 @@ label.btn { margin: 0; font-size: 1em; color: var(--azul-esc); }
 .tabela td:first-child { font-weight: 700; white-space: nowrap; color: var(--azul-esc); }
 #lista-premissas li { margin-bottom: .45em; line-height: 1.45; }
 @media (max-width: 800px) { .agenda { grid-template-columns: repeat(6, 160px); } }
+
+/* ============ Exportação do caderno ============ */
+.exportar-tudo { display: flex; align-items: center; gap: .35em; flex-wrap: wrap; }
+.exportar-tudo small { color: var(--cinza); font-weight: 700; margin-right: auto; }
+.exportar-tudo button { font: inherit; font-size: .82em; border: 1px solid var(--borda); background: #fff; border-radius: 7px; padding: .25em .6em; cursor: pointer; }
+.exportar-tudo button:hover { background: var(--azul-claro); }

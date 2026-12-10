@@ -14,7 +14,7 @@ Controle de estudos feito em **HTML, CSS e JavaScript** puros, baseado no roteir
 - **Agenda semanal e horário**: grade da semana (seg a sáb) gerada a partir do cronograma da planilha, com premissas do planejamento.
 - **Tutor (chatbot)**: agente com IA (Claude) que tira dúvidas conhecendo o seu plano e o seu progresso.
 - **Simulados**: anexe PDF, Word (.docx) ou imagens. O agente cria questões de múltipla escolha (A a E) no padrão escolar, indica se cada resposta está certa ou errada, explica e mostra a pontuação final. O histórico fica salvo.
-- **Caderno virtual**: páginas pautadas com formatação, busca, vínculo com etapas e download.
+- **Caderno virtual**: páginas pautadas com formatação, busca e vínculo com etapas. Exporta a página aberta ou o caderno inteiro em **Word (.docx)** e **PDF** (pela opção "Salvar como PDF" da impressão).
 - **Backup**: exporte e importe seus dados em JSON.
 
 ## Como usar
@@ -38,6 +38,7 @@ js/util.js        Funções auxiliares (datas, armazenamento, diálogos)
 js/auth.js        Cadastro, login e dados de cada usuário
 js/plano.js       Etapas, status, porcentagem, anotações, edição, importação de Excel, agenda
 js/caderno.js     Caderno virtual
+js/exportar.js    Exportação do caderno para Word (.docx) e PDF
 js/ia.js          Integração com o Claude (SDK oficial da Anthropic)
 js/chat.js        Tutor (chatbot)
 js/simulado.js    Simulados de múltipla escolha
@@ -45,4 +46,4 @@ js/config.js      Configurações e backup
 js/app.js         Inicialização e navegação
 ```
 
-Bibliotecas carregadas sob demanda por CDN: SDK `@anthropic-ai/sdk` (esm.sh), SheetJS (importar Excel) e Mammoth (ler .docx).
+Bibliotecas carregadas sob demanda por CDN: SDK `@anthropic-ai/sdk` (esm.sh), SheetJS (importar Excel), Mammoth (ler .docx) e JSZip (gerar .docx).
